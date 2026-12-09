@@ -244,13 +244,11 @@ export default function Home() {
             ))}
           </section>
         </main>
-      </div>
-      <footer className="site-footer">
-        <div className="shell footer-inner">
+        <footer className="site-footer">
           <p><strong>Made with coffee and a Spotify queue longer than the commit history.</strong><br />I kept breaking it and putting it back together. At least the music was good.</p>
           <a className="text-link" href="#top">Back to top <ArrowUpRight size={15} aria-hidden="true" /></a>
-        </div>
-      </footer>
+        </footer>
+      </div>
       <ContactAvatar portrait={asset('avatar-about.png')} email={email} linkedin={linkedin} />
     </>
   )
