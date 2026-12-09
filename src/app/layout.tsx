@@ -1,26 +1,22 @@
 import './globals.css'
-import { Inter } from 'next/font/google'
-import Navigation from '@/components/Navigation'
 import type { Metadata } from 'next'
 
-const inter = Inter({ subsets: ['latin'] })
-
 export const metadata: Metadata = {
-  title: 'Wisdom Femi Kayode - Product Developer & Community Builder',
-  description: 'Personal portfolio of Wisdom Femi Kayode, a Product Developer and Community Builder passionate about creating impactful digital solutions.',
+  title: 'Wisdom Femi Kayode | Software Engineer & Community Builder',
+  description: 'Software projects, student mentorship, and technology communities in Sierra Leone.',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+const initializeTheme = `try {
+  if (localStorage.getItem('portfolio-theme') === 'light') {
+    document.documentElement.dataset.theme = 'light'
+  }
+} catch {}`
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.className} bg-neutral-950 text-neutral-100`}>
-        <Navigation />
-        {children}
-      </body>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: initializeTheme }} /></head>
+      <body>{children}</body>
     </html>
   )
 }

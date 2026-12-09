@@ -1,3 +1,7 @@
+const basePath = process.env.NODE_ENV === 'production' && process.env.VERCEL !== '1'
+  ? '/wisdom-portfolio'
+  : ''
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
@@ -14,8 +18,8 @@ const nextConfig = {
       },
     ],
   },
-  basePath: process.env.NODE_ENV === 'production' ? '/wisdom-portfolio' : '',
-  assetPrefix: process.env.NODE_ENV === 'production' ? '/wisdom-portfolio' : '',
+  basePath,
+  assetPrefix: basePath,
 }
 
 module.exports = nextConfig
